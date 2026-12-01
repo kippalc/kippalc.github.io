@@ -12,7 +12,7 @@
  * (`https://apps.apple.com/de/app/kippscan/id…`) – alle Knöpfe, die
  * strukturierten Daten und die Meta-Angaben ziehen von selbst nach.
  */
-export const APP_STORE_URL = '';
+export const APP_STORE_URL = 'https://apps.apple.com/de/app/kippscan/id6823361318';
 
 export const SITE = {
   name: 'KippScan',
