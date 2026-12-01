@@ -29,8 +29,8 @@ export const SITE = {
 /** Pflichtangaben – wortgleich mit `Anbieterangaben.swift` in der App. */
 export const ANBIETER = {
   name: 'Thomas Kipp Alcantara',
-  strasse: 'Neuer Traßweg 35',
-  ort: '51427 Bergisch Gladbach',
+  strasse: 'St.-Lucia-Str. 9',
+  ort: '51491 Overath',
   land: 'Deutschland',
   /** Allgemeiner Kontakt – Impressum und Datenschutzerklärung. */
   email: 'kontakt@kippscan.de',
