@@ -24,6 +24,8 @@ export const SITE = {
   /** Mindestversion laut Projekt (`IPHONEOS_DEPLOYMENT_TARGET`). */
   minIOS: '17',
   version: '1.0',
+  /** Seit wann die App im App Store steht – Hero und Download-Abschnitt. */
+  imStoreSeit: '1. Dezember 2026',
 } as const;
 
 /** Pflichtangaben – wortgleich mit `Anbieterangaben.swift` in der App. */

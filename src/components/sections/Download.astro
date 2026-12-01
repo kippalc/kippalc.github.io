@@ -11,7 +11,7 @@ import { ANBIETER, APP_STORE_URL, SITE } from '../../data/site';
     <div class="dl__card glass reveal">
       <div class="dl__glow" aria-hidden="true"></div>
       <Image src={icon} alt="" width={256} height={256} class="dl__icon" />
-      <h2 class="h2">{SITE.name} für iPhone.</h2>
+      <h2 class="h2">{APP_STORE_URL ? 'Jetzt im App Store.' : `${SITE.name} für iPhone.`}</h2>
       <p class="lead">
         Karte scannen, Zustand wählen, Wert sehen. Für iPhone, ab iOS {SITE.minIOS}. Gratis, ohne Abo und
         ohne Werbebanner.
@@ -22,7 +22,7 @@ import { ANBIETER, APP_STORE_URL, SITE } from '../../data/site';
       <p class="dl__note">
         {
           APP_STORE_URL
-            ? 'Kein Konto nötig – Installieren und scannen.'
+            ? `Version ${SITE.version} · seit ${SITE.imStoreSeit} im App Store · kein Konto nötig`
             : 'Die App wird gerade für den App Store vorbereitet. Fragen vorab beantworte ich gern per E-Mail.'
         }
       </p>
