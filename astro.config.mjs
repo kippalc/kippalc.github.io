@@ -22,8 +22,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      changefreq: 'monthly',
-      lastmod: new Date(),
+      // Kein Build-Datum als lastmod: Nur tatsächliche Inhaltsänderungen wären aussagekräftig.
       // Die OG-Vorlage und die Fehlerseite gehören nicht in die Sitemap.
       filter: (page) => !page.includes('/intern/') && !page.includes('/404'),
       // Unterseiten heißen `…/impressum.html` – so wie die App sie verlinkt.

@@ -1,0 +1,39 @@
+---
+import Guide from '../layouts/Guide.astro';
+const related = [
+  {
+    "title": "Karten scannen und erkennen",
+    "href": "/pokemon-karten-scannen.html"
+  },
+  {
+    "title": "Sammlung verwalten und sichern",
+    "href": "/pokemon-karten-sammlung-verwalten.html"
+  }
+];
+---
+<Guide title="Pokémon-Kartenwert ermitteln: Marktpreis richtig einschätzen" description="Mit Kartennummer, Set, Zustand und Druckvariante den Wert einer Pokémon-Karte schätzen. So helfen Cardmarket-Preise und KippScan." path="/pokemon-karten-wert-ermitteln.html" {related}>
+<h2>Wie finde ich heraus, was meine Pokémon-Karte wert ist?</h2>
+<p>Identifiziere zuerst den exakten Druck anhand von Kartennummer und Set. Prüfe danach Sprache, Zustand, Folienart und gegebenenfalls Auflage. Vergleiche Marktdaten und vergleichbare tatsächliche Verkäufe. Der Marktwert ist eine Orientierung, kein verbindlicher Verkaufspreis.</p>
+<h2>Welche Preisangaben bedeuten was?</h2>
+<ul>
+  <li><strong>Trendpreis:</strong> eine Marktkennzahl zur Preisentwicklung; kein verbindliches Angebot.</li>
+  <li><strong>30-Tage-Durchschnitt:</strong> ein Durchschnittswert über einen Zeitraum, nicht der Preis eines bestimmten Exemplars.</li>
+  <li><strong>Ab-Preis:</strong> ein niedriges Angebot kann etwa eine andere Sprache oder einen schlechteren Zustand haben. Ein Angebot ist noch kein Verkauf.</li>
+</ul>
+<p>Die öffentliche Cardmarket-Preisliste wird täglich aktualisiert. KippScan verwendet diese Werte in Euro über TCGdex oder den Import der öffentlichen Preisliste. Auf dem iPhone gilt immer der letzte erfolgreich geladene Preisstand.</p>
+<h2>Vier Faktoren, die den Preis verändern</h2>
+<ol>
+  <li><strong>Identität:</strong> gleiche Pokémon-Namen können in unterschiedlichen Sets und Auflagen verschiedene Marktpreise haben.</li>
+  <li><strong>Variante:</strong> normale und Reverse-Holo-Versionen besitzen oft separate Preise. Die Variante muss zur Karte passen.</li>
+  <li><strong>Erhaltungszustand:</strong> Kratzer, Ecken, Knicke und Abnutzung beeinflussen den Wert. Die App besitzt sieben Stufen von Poor bis Mint; du ordnest das Exemplar selbst ein.</li>
+  <li><strong>Sprache und Grading:</strong> die zugrunde liegenden Preise sind nicht nach Sprache getrennt. Bei gegradeten Karten ist der in KippScan hochgerechnete Wert ebenfalls nur eine Schätzung, kein nachgewiesener Verkaufspreis.</li>
+</ol>
+<h2>Marktwert oder Sofortverkauf?</h2>
+<p>In KippScan ist der Marktwert der geschätzte Bestand aufgrund von Kartenpreisen und gewähltem Zustand. Der Sofortverkaufswert bietet eine konservativere, modellierte Orientierung für einen schnellen Verkauf abzüglich Gebühr. Ob genau dieser Erlös zustande kommt, hängt unter anderem von Nachfrage und tatsächlichem Verkauf ab.</p>
+<h2>Was tun, wenn kein Preis angezeigt wird?</h2>
+<p>Neue, selten gehandelte oder uneindeutig zugeordnete Drucke können in der Marktdatenquelle fehlen. KippScan erlaubt, einen eigenen Wert einzutragen. Bei wertvollen Karten ist es sinnvoll, identische Drucke im gleichen Zustand individuell zu vergleichen oder eine fachliche Bewertung einzuholen.</p>
+<h2>Woher kommen die Daten?</h2>
+<p>Die Datenbasis sind die öffentliche <a href="https://news.cardmarket.com/en/Pokemon/adding-non-singles-and-accessories-to-the-price-guide">Cardmarket-Preisliste</a> und die <a href="https://tcgdex.dev/de/markets-prices">TCGdex-Marktintegration</a>. Die <a href="/#preise">interaktive Preisdemo</a> auf der Startseite dient der Erläuterung; Beispielwerte stellen keine aktuellen Kauf- oder Verkaufspreise dar.</p>
+<p>Zur Zuordnung von Auflage und Folienart siehe die <a href="https://help.cardmarket.com/de/finding-and-listing-pokemon-cards">Cardmarket-Hilfe zu Pokémon-Karten</a>.</p>
+<p>Weitere Produktdetails: <a href="https://apps.apple.com/de/app/kippscan/id6823361318">KippScan im App Store</a>.</p>
+</Guide>

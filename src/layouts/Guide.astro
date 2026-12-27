@@ -1,0 +1,75 @@
+---
+import Base from './Base.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import { SITE } from '../data/site';
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  related: { title: string; href: string }[];
+}
+const {title, description, path, related} = Astro.props;
+const url = new URL(path, SITE.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage', '@id': url + '#webpage', url, name: title,
+      description, inLanguage: 'de',
+      isPartOf: { '@id': new URL('/#website', SITE.url).href },
+      about: { '@id': new URL('/#app', SITE.url).href },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'KippScan', item: new URL('/', SITE.url).href },
+        { '@type': 'ListItem', position: 2, name: title, item: url },
+      ],
+    },
+  ],
+};
+---
+<Base {title} {description} {path} {jsonLd} minimal>
+  <article class="guide">
+    <div class="container guide__inner">
+      <nav class="guide__breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">KippScan</a> / <span aria-current="page">Ratgeber</span></nav>
+      <header class="guide__header">
+        <p class="eyebrow">KippScan · Ratgeber</p>
+        <h1 class="h2">{title}</h1>
+        <p class="lead">{description}</p>
+        <p class="guide__note">Stand: 27. Dezember 2026 · Funktionen der veröffentlichten iPhone-Version</p>
+      </header>
+      <div class="guide__body"><slot /></div>
+      <section class="glass guide__cta" aria-label="App herunterladen">
+        <h2 class="h3">KippScan ausprobieren</h2>
+        <p>Gratis, für iPhone ab iOS {SITE.minIOS}. Kein Konto und kein Tracking.</p>
+        <AppStoreButton size="lg" />
+      </section>
+      <nav class="guide__related" aria-label="Weitere Ratgeber">
+        <h2>Weitere Ratgeber</h2>
+        <ul>{related.map((item) => <li><a href={item.href}>{item.title}</a></li>)}</ul>
+        <a href="/#faq">Häufige Fragen zur App</a>
+      </nav>
+    </div>
+  </article>
+</Base>
+<style>
+  .guide { padding-block: clamp(3rem,7vw,5rem); }
+  .guide__inner { max-width: 48rem; }
+  .guide__breadcrumbs, .guide__note { font-size: .9rem; color: var(--text-muted); overflow-wrap: anywhere; }
+  .guide__breadcrumbs a, .guide__related a, .guide__body :global(a) { text-decoration: underline; text-underline-offset: .15em; }
+  .guide__header { display: grid; gap: 1rem; margin-block: 1.5rem 2.5rem; border-bottom: 1px solid var(--hairline); padding-bottom: 2rem; }
+  .guide__header h1 { overflow-wrap: anywhere; }
+  .guide__body { line-height: 1.75; color: var(--text-soft); overflow-wrap: anywhere; }
+  .guide__body :global(h2) { color: var(--text); font-size: clamp(1.3rem, 3vw, 1.7rem); margin: 2rem 0 .65rem; line-height: 1.25; }
+  .guide__body :global(h3) { color: var(--text); font-size: 1.12rem; margin: 1.35rem 0 .5rem; }
+  .guide__body :global(p + p) { margin-top: .85rem; }
+  .guide__body :global(ul), .guide__body :global(ol) { padding-left: 1.4rem; margin: .75rem 0; }
+  .guide__body :global(li + li) { margin-top: .6rem; }
+  .guide__body :global(strong) { color: var(--text); }
+  .guide__cta { margin-top: 2.5rem; display: grid; justify-items: start; gap: 1rem; padding: clamp(1.4rem,4vw,2rem); border-radius: 24px; }
+  .guide__related { margin-top: 2.5rem; display: grid; gap: .75rem; overflow-wrap: anywhere; }
+  .guide__related h2 { font-size: 1.25rem; }
+  .guide__related ul { padding-left: 1.4rem; margin: 0; }
+  .guide__related li + li { margin-top: .5rem; }
+</style>

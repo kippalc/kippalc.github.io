@@ -10,7 +10,7 @@ const punkte = [
   {
     icon: 'sparkle',
     titel: 'Normal oder Reverse Holo – jede mit eigenem Preis',
-    text: 'Ein Tipp, und der Preis stimmt für deinen Druck. Bei Dragoran aus „151“ heißt das 0,63 € oder 3,87 €.',
+    text: 'Bestätige die Folienvariante, damit sie zum Preis passt. Demo: Dragoran aus „151“ zeigte am 15.09.2026 0,63 € normal bzw. 3,87 € Reverse Holo.',
   },
   {
     icon: 'check-circle',
@@ -20,7 +20,7 @@ const punkte = [
   {
     icon: 'plus',
     titel: 'Aufnehmen mit einem Tipp',
-    text: 'In die Sammlung, als gegradete Karte oder erst mal auf die Wunschliste – mit dem Preis von heute. Die Marktplatz-Suche liegt einen Tipp daneben.',
+    text: 'In die Sammlung, als gegradete Karte oder erst mal auf die Wunschliste – mit dem zuletzt geladenen Richtwert. Die Marktplatz-Suche liegt einen Tipp daneben.',
   },
 ] as const;
 ---
@@ -30,9 +30,10 @@ const punkte = [
     <div class="section-head rec__head reveal">
       <h2 class="h2">Scannen. Und alles über die Karte wissen.</h2>
       <p class="lead">
-        Name, Set, Nummer und der Marktwert von heute – und ob du die Karte schon hast. Kein Tippen,
-        kein Suchen.
+        Name, Set, Sammlernummer, Marktwert und Sammlungsstatus – KippScan liest die Nummer auf dem Gerät.
+        Bei mehreren passenden Karten fragt die App nach. Zustand und Folienvariante bestätigst du selbst.
       </p>
+      <a class="btn btn--ghost btn--sm" href="/pokemon-karten-scannen.html">Karten richtig scannen und erkennen</a>
     </div>
 
     <div class="rec__copy">

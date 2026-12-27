@@ -20,10 +20,10 @@ export const SITE = {
   /** Untertitel wie im Store-Eintrag – 30 Zeichen. */
   tagline: 'Karten per Nummer erkennen',
   description:
-    'Pokémon-Karten mit dem iPhone scannen, sofort den Marktpreis in Euro sehen und die ganze Sammlung führen – ohne Konto, ohne Tracking, kostenlos.',
+    'Kostenlose iPhone-App zum Scannen von Pokémon-Karten, Schätzen ihres Marktwerts mit Cardmarket-Preisen und Verwalten der Sammlung. Ohne Konto oder Tracking.',
   /** Mindestversion laut Projekt (`IPHONEOS_DEPLOYMENT_TARGET`). */
   minIOS: '17',
-  version: '1.0',
+  version: '1.0.1',
   /** Seit wann die App im App Store steht – Hero und Download-Abschnitt. */
   imStoreSeit: '1. Dezember 2026',
 } as const;
