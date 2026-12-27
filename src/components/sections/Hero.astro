@@ -18,7 +18,7 @@ import { APP_STORE_URL, SITE } from '../../data/site';
         {
           APP_STORE_URL ? (
             <a class="hero__platform hero__platform--neu" href={APP_STORE_URL} rel="noopener">
-              Neu im App Store
+              Im App Store
             </a>
           ) : (
             <span class="hero__platform">für iPhone</span>
@@ -26,14 +26,14 @@ import { APP_STORE_URL, SITE } from '../../data/site';
         }
       </div>
 
-      <h1 class="display reveal" style="--delay:.08s">
-        Karte scannen.<br />
+      <h1 class="display hero__title reveal" style="--delay:.08s">
+        Pokémon-Karten scannen.<br />
         <span class="hero__accent">Wert sehen.</span>
       </h1>
 
       <p class="lead reveal" style="--delay:.16s">
-        Karte vor die Kamera – auch in der Hülle, bei Glanz und schwachem Licht –, und KippScan zeigt
-        den aktuellen Marktpreis in Euro. Deine ganze Sammlung, mit Wert, auf dem iPhone.
+        KippScan ist eine kostenlose App für iPhone: halte die Sammlernummer deiner Pokémon-Karte vor
+        die Kamera, sieh den zuletzt geladenen Marktpreis in Euro und führe deine ganze Sammlung.
       </p>
 
       <div class="hero__cta reveal" style="--delay:.24s">
@@ -136,6 +136,11 @@ import { APP_STORE_URL, SITE } from '../../data/site';
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: center;
     gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .hero__title {
+    font-size: clamp(2.4rem, 5.6vw, 4.35rem);
+    overflow-wrap: anywhere;
   }
 
   .hero__copy {

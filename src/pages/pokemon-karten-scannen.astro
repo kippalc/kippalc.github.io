@@ -1,0 +1,37 @@
+---
+import Guide from '../layouts/Guide.astro';
+const related = [
+  {
+    "title": "Kartenwert richtig einschätzen",
+    "href": "/pokemon-karten-wert-ermitteln.html"
+  },
+  {
+    "title": "Sammlung verwalten und sichern",
+    "href": "/pokemon-karten-sammlung-verwalten.html"
+  }
+];
+---
+<Guide title="Pokémon-Karten mit dem iPhone scannen und erkennen" description="So identifizierst du Pokémon-Karten über Sammlernummer und Set-Kürzel, überprüfst Varianten und behebst typische Scanfehler mit KippScan." path="/pokemon-karten-scannen.html" {related}>
+<h2>Wie funktioniert ein Pokémon-Kartenscanner?</h2>
+<p>KippScan liest die Sammlernummer, das Set-Kürzel und den Kartennamen am Gerät und gleicht die Angaben mit seinem Kartenverzeichnis ab. Im Unterschied zu einer reinen Bilderkennung kommt es besonders auf die lesbare untere Kartenkante an. Deutsche und englische Pokémon-Sammelkarten können erkannt werden.</p>
+<h2>Eine Karte in fünf Schritten erfassen</h2>
+<ol>
+  <li><strong>KippScan auf dem iPhone öffnen</strong> und der App Zugriff auf die Kamera erlauben, falls du live scannen möchtest.</li>
+  <li>Die untere Kante der Karte mit der gedruckten Nummer im Rahmen ausrichten; die Kamera kurz scharfstellen lassen.</li>
+  <li>Das vorgeschlagene Ergebnis anhand von Name, Set, Nummer und Kartenbild vergleichen. Bei Mehrdeutigkeiten zeigt KippScan mehrere Kandidaten.</li>
+  <li>Zustand und Druckvariante selbst wählen. Die Kamera kann beispielsweise Reverse Holo, einen Sonderdruck oder den tatsächlichen Erhaltungszustand nicht automatisch sicher feststellen.</li>
+  <li>Die Karte mit der passenden Anzahl zur Sammlung hinzufügen oder auf der Wunschliste vormerken. Der Preis ist ein Richtwert; prüfe ihn vor einem Kauf oder Verkauf.</li>
+</ol>
+<h2>Warum wird eine Karte nicht erkannt?</h2>
+<ul>
+  <li><strong>Unschärfe:</strong> etwas Abstand gewinnen und die Nummer gut ausleuchten, ohne sie zu verdecken.</li>
+  <li><strong>Reflexion in Hülle oder auf Folie:</strong> die Karte leicht schräg halten, bis die Ziffern lesbar sind.</li>
+  <li><strong>Mehrere Drucke mit gleicher Nummer:</strong> Set-Kürzel und Name vergleichen und den richtigen Kandidaten auswählen.</li>
+  <li><strong>Keine passende Karte:</strong> über Name oder Nummer manuell suchen oder ein gespeichertes Foto verwenden. Nicht jeder Sonderdruck ist im Verzeichnis vorhanden.</li>
+</ul>
+<h2>Geht das auch offline?</h2>
+<p>Ja, die Zuordnung ist mit dem vorhandenen lokalen Kartenverzeichnis auch ohne Netz möglich. Für aktuelle Preise, Datenbankaktualisierungen und nicht heruntergeladene Kartenbilder braucht die App eine Verbindung. Offline zeigt sie den zuletzt verfügbaren Preisstand, keinen Live-Marktkurs.</p>
+<h2>Was leistet der Scan nicht?</h2>
+<p>Die Zuordnung ist keine Echtheitsprüfung und kein professionelles Grading. Prüfe bei teuren Karten Zustand, Sprache, Auflage und Folienart besonders gründlich. Wie du den Marktwert einordnest, erklärt der <a href="/pokemon-karten-wert-ermitteln.html">Ratgeber zu Kartenpreisen</a>.</p>
+<p class="guide__source">Produktfunktionen: <a href="https://apps.apple.com/de/app/kippscan/id6823361318">KippScan im App Store</a> und <a href="/#scannen">Scan-Demo</a>.</p>
+</Guide>

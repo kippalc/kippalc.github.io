@@ -1,0 +1,20 @@
+<section class="section guides" id="ratgeber" aria-labelledby="ratgeber-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h2" id="ratgeber-title">Ratgeber für Pokémon-Sammler</h2>
+      <p class="lead">So erkennst du Karten sicherer, schätzt Preise ein und hältst deine Sammlung im Blick.</p>
+    </div>
+    <ul class="guides__list">
+      <li><a class="glass" href="/pokemon-karten-scannen.html"><h3>Pokémon-Karten scannen</h3><p>Nummer, Set, Varianten und typische Erkennungsfehler.</p></a></li>
+      <li><a class="glass" href="/pokemon-karten-wert-ermitteln.html"><h3>Pokémon-Kartenwert ermitteln</h3><p>Was Marktpreis, Zustand und Verkaufswert bedeuten.</p></a></li>
+      <li><a class="glass" href="/pokemon-karten-sammlung-verwalten.html"><h3>Sammlung verwalten</h3><p>Stapel erfassen, Sets vervollständigen, exportieren und sichern.</p></a></li>
+    </ul>
+  </div>
+</section>
+<style>
+  .guides__list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+  .guides__list a { display: block; height: 100%; padding: 1.4rem; border-radius: 20px; }
+  .guides__list a:hover h3, .guides__list a:focus-visible h3 { text-decoration: underline; }
+  .guides__list h3 { color: var(--text); font-size: 1.15rem; }
+  .guides__list p { margin-top: .65rem; color: var(--text-soft); }
+</style>

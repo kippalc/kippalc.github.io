@@ -11,12 +11,12 @@ export const FAQ: Frage[] = [
   {
     frage: 'Welche Karten erkennt KippScan?',
     antwort:
-      'Pokémon-Sammelkarten mit aufgedruckter Sammlernummer – deutsche und englische Drucke, 22.390 Karten aus 209 Sets. Ist eine Nummer nicht eindeutig, zeigt die App die Kandidaten mit Bild und Preis, statt zu raten.',
+      'Pokémon-Sammelkarten mit aufgedruckter Sammlernummer – deutsche und englische Drucke. Das mitgelieferte Verzeichnis umfasste am 15.09.2026 22.390 Karten aus 209 Sets; neue Kartendaten können nachgeladen werden. Ist eine Nummer nicht eindeutig, zeigt die App die Kandidaten mit Bild und Preis, statt zu raten.',
   },
   {
     frage: 'Woher stammen die Preise?',
     antwort:
-      'Aus der öffentlichen Tagesliste des europäischen Marktplatzes Cardmarket, in Euro – Durchschnitte tatsächlicher Verkäufe, keine Angebote. Reverse-Holo-Karten haben ihren eigenen Preis. Die Preise sind nicht nach Sprache getrennt; für deutsche Karten ist der Wert deshalb eine Näherung. Gibt es zu einer Karte keinen Marktpreis, trägst du einen eigenen Wert ein.',
+      'Aus der öffentlichen Preisliste des europäischen Marktplatzes Cardmarket, in Euro, über die Kartendatenbank TCGdex oder die importierte Preisliste. Das sind Marktkennzahlen, keine garantierten Verkaufspreise. Reverse-Holo-Karten haben ihren eigenen Preis. Die Preise sind nicht nach Sprache getrennt; für deutsche Karten ist der Wert deshalb eine Näherung. Gibt es zu einer Karte keinen Marktpreis, trägst du einen eigenen Wert ein.',
   },
   {
     frage: 'Kostet KippScan etwas?',
@@ -26,7 +26,7 @@ export const FAQ: Frage[] = [
   {
     frage: 'Wo werden meine Daten gespeichert?',
     antwort:
-      'Auf deinem iPhone. Es gibt kein Konto, keinen Server und kein Tracking. Die Sammlung sichert sich täglich von selbst nach „Dateien“ ▸ Auf meinem iPhone ▸ KippScan – und wandert mit dem iCloud-Backup deines Geräts mit, wenn du es eingeschaltet hast.',
+      'Auf deinem iPhone. Es gibt kein Konto, keinen Server und kein Tracking. Die App speichert die Sammlung lokal und erstellt täglich eine Sicherung unter „Dateien“ ▸ Auf meinem iPhone ▸ KippScan. Bei aktiviertem Gerätebackup kann sie darüber mit umziehen.',
   },
   {
     frage: 'Funktioniert die App ohne Internet?',
@@ -46,11 +46,16 @@ export const FAQ: Frage[] = [
   {
     frage: 'Was passiert mit meiner Sammlung, wenn ich das iPhone wechsle?',
     antwort:
-      'Sie zieht mit dem iCloud-Backup um. Zusätzlich kannst du die tägliche Sicherung teilen (AirDrop, Dateien) und auf dem neuen Gerät über „Sicherung einlesen …“ übernehmen. Einlesen ergänzt nur und löscht nie.',
+      'Bei aktiviertem und erfolgreich wiederhergestelltem iCloud-Gerätebackup kann die Sammlung mit umziehen. Zusätzlich kannst du die tägliche Sicherung teilen (AirDrop, Dateien) und auf dem neuen Gerät über „Sicherung einlesen …“ übernehmen. Einlesen ergänzt nur und löscht nie.',
+  },
+  {
+    frage: 'Erkennt die Kamera Zustand, Folienart oder Sonderdrucke automatisch?',
+    antwort:
+      'Nein. Die Kamera liest die Kartenidentität anhand der Nummer und des Set-Kürzels. Zustand, Folienart und Sonderdruck bestätigst du selbst. Die App ersetzt keine Echtheitsprüfung, professionelle Bewertung oder Verkaufsgarantie.',
   },
   {
     frage: 'Welche Geräte werden unterstützt?',
     antwort:
-      'iPhone, ab iOS 17. Die App selbst ist nur wenige Megabyte groß; die Kartenbilder lädst du einmalig und optional nach.',
+      'KippScan wurde für iPhones mit iOS 17 oder neuer entwickelt. Die Kartenbilder können optional einmalig nachgeladen werden. Die App ist nicht für macOS überprüft.',
   },
 ];

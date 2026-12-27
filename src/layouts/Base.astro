@@ -13,6 +13,10 @@ interface Props {
   withAppSchema?: boolean;
   /** Reduzierte Navigation (rechtliche Seiten) */
   minimal?: boolean;
+  /** Nur für Fehlerseiten oder absichtlich nicht indexierbare Inhalte. */
+  noindex?: boolean;
+  /** Seitenspezifische strukturierte Daten, passend zum sichtbaren Inhalt. */
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -21,27 +25,43 @@ const {
   path = '/',
   withAppSchema = false,
   minimal = false,
+  noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL('/og.png', SITE.url).href;
 const fullTitle = path === '/' ? title : `${title} – ${SITE.name}`;
 
+const siteId = new URL('/#website', SITE.url).href;
+const appId = new URL('/#app', SITE.url).href;
+const authorId = new URL('/#entwickler', SITE.url).href;
+const appStoreId = APP_STORE_URL.match(/\/id(\d+)(?:[/?#]|$)/)?.[1];
 const appSchema = withAppSchema
   ? {
       '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: SITE.name,
-      description: SITE.description,
-      applicationCategory: 'UtilitiesApplication',
-      operatingSystem: `iOS ${SITE.minIOS}`,
-      softwareVersion: SITE.version,
-      inLanguage: 'de',
-      url: SITE.url,
-      image: ogImage,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-      author: { '@type': 'Person', name: 'Thomas Kipp Alcantara' },
-      ...(APP_STORE_URL ? { installUrl: APP_STORE_URL, downloadUrl: APP_STORE_URL } : {}),
+      '@graph': [
+        {
+          '@type': 'WebSite', '@id': siteId, url: new URL('/', SITE.url).href,
+          name: SITE.name, inLanguage: 'de', publisher: { '@id': authorId },
+        },
+        {
+          '@type': 'MobileApplication', '@id': appId, name: SITE.name,
+          description: SITE.description, applicationCategory: 'UtilitiesApplication',
+          operatingSystem: `iOS ${SITE.minIOS} oder neuer`, softwareVersion: SITE.version,
+          inLanguage: 'de', url: new URL('/', SITE.url).href, image: ogImage,
+          offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+          author: { '@id': authorId },
+          featureList: [
+            'Pokémon-Karten per Sammlernummer scannen',
+            'Marktpreise in Euro und getrennte Reverse-Holo-Preise nachschlagen',
+            'Sammlungen, Sets, Fehl- und Wunschlisten führen',
+            'Sammlung als CSV oder PDF exportieren',
+          ],
+          ...(APP_STORE_URL ? { sameAs: APP_STORE_URL, installUrl: APP_STORE_URL, downloadUrl: APP_STORE_URL } : {}),
+        },
+        { '@type': 'Person', '@id': authorId, name: 'Thomas Kipp Alcantara' },
+      ],
     }
   : null;
 ---
@@ -61,7 +81,8 @@ const appSchema = withAppSchema
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="color-scheme" content="dark" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {withAppSchema && appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -84,6 +105,7 @@ const appSchema = withAppSchema
     <meta name="twitter:image" content={ogImage} />
 
     {appSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(appSchema)} />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>

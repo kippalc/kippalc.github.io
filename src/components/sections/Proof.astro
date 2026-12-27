@@ -7,10 +7,10 @@ import { ZAHLEN } from '../../data/site';
 const fmt = (n: number) => n.toLocaleString('de-DE');
 
 const fakten = [
-  { zahl: fmt(ZAHLEN.karten), wert: ZAHLEN.karten, label: 'Karten im Verzeichnis', hint: 'liegt in der App, funktioniert ohne Netz' },
-  { zahl: fmt(ZAHLEN.sets), wert: ZAHLEN.sets, label: 'Sets mit deutschen Namen', hint: 'Glurak heißt Glurak' },
-  { zahl: '€', label: 'Preise vom europäischen Markt', hint: 'echte Verkäufe, jeden Tag neu' },
-  { zahl: '0', label: 'Konten, Tracker, Anzeigen', hint: 'alles bleibt auf dem Gerät' },
+  { zahl: fmt(ZAHLEN.karten), wert: ZAHLEN.karten, label: 'Karten im Verzeichnis', hint: 'Stand 15.09.2026; Liste liegt offline in der App' },
+  { zahl: fmt(ZAHLEN.sets), wert: ZAHLEN.sets, label: 'Sets mit deutschen Namen', hint: 'Stand 15.09.2026; mit deutschen Namen' },
+  { zahl: '€', label: 'Preise vom europäischen Markt', hint: 'Cardmarket-Tagesliste; zuletzt geladener Stand' },
+  { zahl: '0', label: 'Konten, Tracker, Werbebanner', hint: 'alles bleibt auf dem Gerät' },
 ];
 ---
 

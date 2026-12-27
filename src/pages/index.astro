@@ -11,11 +11,12 @@ import More from '../components/sections/More.astro';
 import Gallery from '../components/sections/Gallery.astro';
 import Data from '../components/sections/Data.astro';
 import Faq from '../components/sections/Faq.astro';
+import RatgeberLinks from '../components/sections/RatgeberLinks.astro';
 import Download from '../components/sections/Download.astro';
 import { SITE } from '../data/site';
 ---
 
-<Base title={`${SITE.name} – Pokémon-Karten scannen, Wert sehen`} path="/" withAppSchema>
+<Base title={`${SITE.name} – Pokémon-Karten scannen & Wert ermitteln`} path="/" withAppSchema>
   <Hero />
   <Proof />
   <Recognition />
@@ -26,6 +27,7 @@ import { SITE } from '../data/site';
   <More />
   <Gallery />
   <Data />
+  <RatgeberLinks />
   <Faq />
   <Download />
 </Base>
